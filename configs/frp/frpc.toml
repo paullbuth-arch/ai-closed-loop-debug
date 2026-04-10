@@ -1,0 +1,32 @@
+# FRP Client 配置
+# 作者：Seeed
+# 用法：./frpc -c frpc.toml
+# 修改标记：★ 需要修改
+
+serverAddr = "YOUR_SERVER_IP"    # ★ 改成你的 FRP 服务器公网 IP
+serverPort = 7000
+auth.token = "seeed_ai_debug_2026"  # ★ 必须与 frps.toml 中的 token 一致，生产环境请修改
+
+# 串口映射（配合 ser2net 使用）
+[[proxies]]
+name = "serial"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 6000
+remotePort = 6000
+
+# SSH 映射（如需远程 SSH，取消注释）
+# [[proxies]]
+# name = "ssh"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 22
+# remotePort = 6022
+
+# ADB 映射（如需远程 ADB，取消注释）
+# [[proxies]]
+# name = "adb"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 5555
+# remotePort = 5555

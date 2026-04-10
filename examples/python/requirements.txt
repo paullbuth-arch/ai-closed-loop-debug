@@ -1,0 +1,5 @@
+# AI 闭环调试示例依赖
+# 作者：Seeed
+# 安装：pip install -r requirements.txt
+
+pyserial>=3.5
